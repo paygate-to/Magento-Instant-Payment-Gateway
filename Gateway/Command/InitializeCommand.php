@@ -75,6 +75,12 @@ class InitializeCommand implements CommandInterface
         }
 
         $apiHost = $this->config->getApiDomain($storeId);
+
+        // The store's own PayGate connection (API endpoint + checkout domain) is required
+        if ($apiHost === '' || $this->config->getCheckoutDomain($storeId) === '') {
+            $this->logger->error('Order ' . $order->getIncrementId() . ': no own API endpoint or checkout domain is configured (the shared PayGate addresses no longer accept store payments).');
+            throw new LocalizedException(__('This payment method is not set up yet. Please choose another payment method or contact us.'));
+        }
         $currency = strtoupper((string) $order->getOrderCurrencyCode());
         $total = round((float) $order->getGrandTotal(), 2);
 
@@ -177,7 +183,8 @@ class InitializeCommand implements CommandInterface
         $url = $base . '/pay.php?address=' . $addressIn
             . '&amount=' . $this->amount($total)
             . '&email=' . rawurlencode($email)
-            . '&currency=' . rawurlencode($currency);
+            . '&currency=' . rawurlencode($currency)
+            . '&domain=' . rawurlencode($this->config->getCheckoutDomain($storeId));
 
         foreach (['logo' => 'logo_url', 'background' => 'background_color', 'theme' => 'theme_color', 'button' => 'button_color'] as $param => $field) {
             $value = $this->config->getMethodValue($method, $field, $storeId);

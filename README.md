@@ -9,7 +9,7 @@ Instant approval card payment gateway for Magento 2 (Magento Open Source, Adobe 
 * **Single provider**: send the customer straight to one provider of your choice, with a minimum order amount.
 * Payments are confirmed by PayGate's signed callback. Every callback is verified (RSA signature over the exact URL, plus a secret per order) before an order is changed.
 * Fees tolerance: payments a little below the order total (higher provider fees) are accepted; anything below your tolerance puts the order On Hold for you to review.
-* Works with your own dedicated API endpoint and custom checkout domain from the [white label guide](https://paygate.to/white-label-api-custom-domain-guide/).
+* Requires your own dedicated API endpoint and checkout domain from the [white label guide](https://paygate.to/white-label-api-custom-domain-guide/). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
 * Multi-currency: the order is charged in the currency the customer sees.
 * 1% + provider fees.
 
@@ -43,10 +43,10 @@ bin/magento cache:flush
 Go to **Stores >> Configuration >> Sales >> Payment Methods >> PayGate.to Card Payments**.
 
 * **USDC (Polygon) Wallet Address**: the wallet that receives your payouts. The payment methods stay hidden at checkout until it is set.
-* **Custom Domain** and **Custom API Domain**: optional, from the [custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/). Leave the defaults to use checkout.paygate.sbs and api.paygate.to.
+* **Custom Domain** and **Custom API Domain**: required, from the [custom domain guide](https://paygate.to/white-label-api-custom-domain-guide/): your own checkout domain (e.g. checkout.yourdomain.com) and your free dedicated API endpoint (api-….paygate.to) or your own API domain. Until both are set, customers who choose PayGate see "This payment method is not set up yet".
 * **Fees Tolerance**: how far below the order total a payment may be before the order is put On Hold.
 * **Cancel Unpaid Orders After**: unpaid orders are cancelled after this many hours (24 by default, 0 = never) and their stock is released. Requires Magento cron.
-* **Hosted checkout** and **Single provider**: enable one or both. If you enable both, give them different titles so customers can tell them apart. For a single provider, enter its tag from the [provider list](https://api.paygate.to/control/provider-status/) and its minimum amount in USD.
+* **Hosted checkout** and **Single provider**: enable one or both. If you enable both, give them different titles so customers can tell them apart. For a single provider, enter its tag from the [provider list](https://paygate.to/docs/payment-gateway-api/#list-all-providers) and its minimum amount in USD.
 
 # How orders are handled
 

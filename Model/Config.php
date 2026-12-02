@@ -15,8 +15,6 @@ class Config
     /** Order status "Awaiting card payment" (state: Pending Payment), see Setup/Patch/Data/AddPendingStatus. */
     const PENDING_STATUS = 'paygate_pending';
 
-    const DEFAULT_API_DOMAIN = 'api.paygate.to';
-    const DEFAULT_CHECKOUT_DOMAIN = 'checkout.paygate.sbs';
 
     /** USDC contract on Polygon: a common mistake when pasting the payout wallet. */
     const USDC_POLYGON_CONTRACT = '0x3c499c542cef5e3811e1192ce70d8cc03d5c3359';
@@ -94,7 +92,7 @@ class Config
      */
     public function getApiDomain($storeId = null)
     {
-        return self::normaliseHost($this->value('payment/paygate_card/api_domain', $storeId), self::DEFAULT_API_DOMAIN);
+        return self::apiHost($this->value('payment/paygate_card/api_domain', $storeId));
     }
 
     /**
@@ -103,7 +101,49 @@ class Config
      */
     public function getCheckoutDomain($storeId = null)
     {
-        return self::normaliseHost($this->value('payment/paygate_card/checkout_domain', $storeId), self::DEFAULT_CHECKOUT_DOMAIN);
+        return self::checkoutHost($this->value('payment/paygate_card/checkout_domain', $storeId));
+    }
+
+    /**
+     * API host for a "Custom API Domain" value: a dedicated PayGate endpoint (api-….paygate.to) or your
+     * own API domain. The shared api.paygate.to no longer accepts store traffic: '' when not set up.
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function apiHost($value)
+    {
+        $host = self::normaliseHost($value, '');
+
+        if (preg_match('/^api-(?:[a-z0-9]{1,34}-)?[0-9a-f]{24}\.paygate\.to$/', $host)) {
+            return $host;
+        }
+
+        return self::isPayGateHost($host) ? '' : $host;
+    }
+
+    /**
+     * Your own checkout domain; PayGate addresses such as checkout.paygate.to are not accepted ('' when not set up).
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function checkoutHost($value)
+    {
+        $host = self::normaliseHost($value, '');
+
+        return self::isPayGateHost($host) ? '' : $host;
+    }
+
+    /**
+     * PayGate's own addresses (paygate.to / paygate.sbs and their subdomains).
+     *
+     * @param string $host
+     * @return bool
+     */
+    public static function isPayGateHost($host)
+    {
+        return $host === 'paygate.to' || $host === 'paygate.sbs' || (bool) preg_match('/\.paygate\.(to|sbs)$/', (string) $host);
     }
 
     /**

@@ -18,13 +18,13 @@
                         <label>Custom Domain</label>
                         <config_path>payment/paygate_card/checkout_domain</config_path>
                         <backend_model>PayGate\InstantPayment\Model\Config\Backend\CheckoutDomain</backend_model>
-                        <comment><![CDATA[Follow the <a href="https://paygate.to/white-label-api-custom-domain-guide/" target="_blank" rel="noopener">custom domain guide</a> to use your own domain name for the checkout pages, for example checkout.yourdomain.com. Leave as checkout.paygate.sbs to use the default.]]></comment>
+                        <comment><![CDATA[Required. Your own checkout domain, for example checkout.yourdomain.com, connected with the <a href="https://paygate.to/white-label-api-custom-domain-guide/" target="_blank" rel="noopener">custom domain guide</a>. PayGate addresses such as checkout.paygate.to are no longer accepted.]]></comment>
                     </field>
                     <field id="api_domain" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1">
                         <label>Custom API Domain</label>
                         <config_path>payment/paygate_card/api_domain</config_path>
                         <backend_model>PayGate\InstantPayment\Model\Config\Backend\ApiDomain</backend_model>
-                        <comment><![CDATA[Paste your free dedicated API endpoint from the <a href="https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint" target="_blank" rel="noopener">custom domain guide</a> (for example api-yourshop-1a2b&hellip;.paygate.to) to keep payments running when the shared api.paygate.to is under attack. You can also use your own white-label domain. Leave as api.paygate.to to use the shared API.]]></comment>
+                        <comment><![CDATA[Required. Paste your free dedicated API endpoint from the <a href="https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint" target="_blank" rel="noopener">custom domain guide</a> (for example api-yourshop-1a2b&hellip;.paygate.to), or your own white-label API domain. The shared api.paygate.to is no longer accepted.]]></comment>
                     </field>
                     <field id="tolerance" translate="label comment" type="select" sortOrder="40" showInDefault="1" showInWebsite="1">
                         <label>Fees Tolerance</label>
@@ -121,7 +121,7 @@
                         <label>Provider Tag</label>
                         <config_path>payment/paygate_provider/provider</config_path>
                         <backend_model>PayGate\InstantPayment\Model\Config\Backend\ProviderTag</backend_model>
-                        <comment><![CDATA[The provider id from the <a href="https://api.paygate.to/control/provider-status/" target="_blank" rel="noopener">provider tag list</a>, for example moonpay. Some providers accept one currency only (see the API docs).]]></comment>
+                        <comment><![CDATA[The provider id from the <a href="https://paygate.to/docs/payment-gateway-api/#list-all-providers" target="_blank" rel="noopener">provider tag list</a>, for example moonpay. Some providers accept one currency only (see the API docs).]]></comment>
                     </field>
                     <field id="minimum_amount" translate="label comment" type="text" sortOrder="50" showInDefault="1" showInWebsite="1">
                         <label>Minimum Amount (USD)</label>

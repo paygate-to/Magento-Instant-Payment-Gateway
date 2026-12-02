@@ -5,8 +5,8 @@
             <!-- Settings shared by both card payment methods -->
             <paygate_card>
                 <wallet/>
-                <checkout_domain>checkout.paygate.sbs</checkout_domain>
-                <api_domain>api.paygate.to</api_domain>
+                <checkout_domain/>
+                <api_domain/>
                 <tolerance>0.60</tolerance>
                 <cancel_after>24</cancel_after>
             </paygate_card>

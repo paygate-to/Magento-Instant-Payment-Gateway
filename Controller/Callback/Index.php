@@ -237,8 +237,8 @@ class Index implements HttpGetActionInterface
         $receivedUsd = (float) $valueCoin;
 
         if (in_array($coin, self::PRICED_COINS, true)) {
-            $apiHost = Config::normaliseHost((string) $payment->getAdditionalInformation('paygate_api_host'), Config::DEFAULT_API_DOMAIN);
-            $info = $this->api->get($apiHost, 'crypto/' . str_replace('_', '/', $coin) . '/info.php');
+            $apiHost = Config::apiHost((string) $payment->getAdditionalInformation('paygate_api_host'));
+            $info = $apiHost === '' ? null : $this->api->get($apiHost, 'crypto/' . str_replace('_', '/', $coin) . '/info.php');
 
             if (!isset($info['prices']['USD']) || !is_numeric($info['prices']['USD'])) {
                 return $this->reply(502, 'Could not value the payment, please retry');
