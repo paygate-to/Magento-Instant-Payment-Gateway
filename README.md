@@ -10,6 +10,7 @@ Instant approval card payment gateway for Magento 2 (Magento Open Source, Adobe 
 * Payments are confirmed by PayGate's signed callback. Every callback is verified (RSA signature over the exact URL, plus a secret per order) before an order is changed.
 * Fees tolerance: payments a little below the order total (higher provider fees) are accepted; anything below your tolerance puts the order On Hold for you to review.
 * Requires your own dedicated API endpoint and checkout domain from the [white label guide](https://paygate.to/white-label-api-custom-domain-guide/). The shared api.paygate.to and checkout.paygate.to no longer accept store payments.
+* No domain name? Use the free `workers.dev` address of a Cloudflare worker as your checkout domain, for example `paygate-api.your-subdomain.workers.dev` ([no-domain setup with screenshots](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)).
 * Multi-currency: the order is charged in the currency the customer sees.
 * 1% + provider fees.
 
